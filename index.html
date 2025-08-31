@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Suivi Nageur · PWA</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Suivi Nageur</h1>
+      <p class="small">PWA · remplis tes données quotidiennes · fonctionne hors-ligne</p>
+      <div class="row">
+        <button id="installBtn" class="primary">Installer l'app</button>
+        <span id="installStatus" class="small"></span>
+      </div>
+    </header>
+
+    <section class="card">
+      <form id="monitoringForm" autocomplete="on">
+        <div class="grid">
+          <div class="field">
+            <label for="athleteName">Nom / Prénom*</label>
+            <input type="text" id="athleteName" name="athleteName" required />
+          </div>
+          <div class="field">
+            <label for="team">Équipe*</label>
+            <select id="team" name="team" required>
+              <option value="U14">U14</option>
+              <option value="U15">U15</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Date*</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+          <div class="field">
+            <label for="sessionType">Type de séance</label>
+            <select id="sessionType" name="sessionType">
+              <option value="Eau">Eau</option>
+              <option value="Dry-land">Dry-land</option>
+              <option value="Eau + Dry-land">Eau + Dry-land</option>
+              <option value="Repos">Repos</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="durationMin">Durée séance (min)</label>
+            <input type="number" id="durationMin" name="durationMin" min="0" step="1" value="60" />
+          </div>
+          <div class="field">
+            <label for="rpe">RPE (0–10)*</label>
+            <input type="number" id="rpe" name="rpe" min="0" max="10" step="1" required />
+          </div>
+          <div class="field">
+            <label>Charge (RPE × durée)</label>
+            <input type="number" id="sessionLoad" name="sessionLoad" readonly />
+          </div>
+        </div>
+
+        <h3>Bien-être (0 = très mauvais · 5 = excellent)</h3>
+        <div class="grid">
+          <div class="field">
+            <label for="sleepHours">Sommeil (heures)</label>
+            <input type="number" id="sleepHours" name="sleepHours" min="0" max="12" step="0.25" value="8" />
+          </div>
+          <div class="field">
+            <label for="fatigue">Fatigue (0–5)*</label>
+            <input type="number" id="fatigue" name="fatigue" min="0" max="5" step="1" required />
+          </div>
+          <div class="field">
+            <label for="soreness">Douleurs / courbatures (0–5)*</label>
+            <input type="number" id="soreness" name="soreness" min="0" max="5" step="1" required />
+          </div>
+          <div class="field">
+            <label for="stress">Stress perçu (0–5)*</label>
+            <input type="number" id="stress" name="stress" min="0" max="5" step="1" required />
+          </div>
+          <div class="field">
+            <label for="mood">Humeur / motivation (0–5)*</label>
+            <input type="number" id="mood" name="mood" min="0" max="5" step="1" required />
+          </div>
+          <div class="field">
+            <label>Score bien-être (auto)</label>
+            <input type="number" id="wellnessScore" readonly />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="painNotes">Zones de douleur (épaules, dos, chevilles…) & détails</label>
+          <textarea id="painNotes" name="painNotes" rows="3" placeholder="Décris brièvement les gênes ou douleurs"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="comments">Commentaires libres</label>
+          <textarea id="comments" name="comments" rows="3" placeholder="Ressenti, objectifs, etc."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">Envoyer</button>
+          <button type="button" id="saveLocal">Sauvegarder hors-ligne</button>
+          <button type="button" id="exportCSV">Exporter CSV</button>
+          <button type="button" id="clearForm">Effacer</button>
+        </div>
+        <p id="status" class="status"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Infos utiles</h3>
+      <ul>
+        <li><strong>RPE</strong> : 0 (très facile) → 10 (maximal).</li>
+        <li><strong>Charge</strong> = RPE × durée (min).</li>
+        <li><strong>Score bien‑être</strong> = (Sommeil normalisé + Fatigue + Courbatures + Stress + Humeur) / 5 → %.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p class="small">© 2025 — Suivi Nageur PWA</p>
+    </footer>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
